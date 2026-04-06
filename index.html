@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Star Flight | Agência de Viagens</title>
+    <!-- Fontes e ícones suaves -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #f8fafc 0%, #eef2f5 100%);
+            color: #1e2a3e;
+            scroll-behavior: smooth;
+        }
+
+        /* container principal estilo slider de 3 telas */
+        .app-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 3rem;
+        }
+
+        /* cada "tela" (seção) com fundo suave, sombra e bordas arredondadas */
+        .screen {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(1px);
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(156, 180, 194, 0.2);
+            padding: 2rem 2rem 2.5rem;
+            margin-bottom: 3rem;
+            transition: all 0.2s ease;
+        }
+
+        .screen:last-child {
+            margin-bottom: 0;
+        }
+
+        .screen-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1.8rem;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-left: 5px solid #5f9ea0;
+            padding-left: 1rem;
+            color: #2c3e4e;
+        }
+
+        .screen-title i {
+            color: #5f9ea0;
+            font-size: 1.6rem;
+        }
+
+        /* TELA 1 - STAR FLIGHT com animação */
+        .hero {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 55vh;
+        }
+
+        .animated-title {
+            font-size: 4.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #2c5f6e, #4f9da6, #b6d7d9);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shine 5s ease infinite, floatText 3s ease-in-out infinite;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        @keyframes shine {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes floatText {
+            0% { transform: translateY(0px); text-shadow: 0 5px 12px rgba(0,0,0,0.05);}
+            50% { transform: translateY(-8px); text-shadow: 0 12px 20px rgba(0,0,0,0.1);}
+            100% { transform: translateY(0px);}
+        }
+
+        .hero-sub {
+            font-size: 1.2rem;
+            color: #527a7f;
+            background: rgba(95, 158, 160, 0.12);
+            padding: 0.5rem 1.8rem;
+            border-radius: 60px;
+            backdrop-filter: blur(2px);
+            font-weight: 500;
+        }
+
+        .star-icon {
+            font-size: 3rem;
+            margin-top: 1rem;
+            color: #f7b05e;
+            animation: pulseStar 2s infinite;
+        }
+
+        @keyframes pulseStar {
+            0% { transform: scale(0.95); opacity: 0.7;}
+            100% { transform: scale(1.1); opacity: 1;}
+        }
+
+        /* TELA 2 - CADASTRO + FOTO */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .form-fields {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #3e5e66;
+        }
+
+        .input-group input, .input-group select {
+            padding: 0.8rem 1rem;
+            border: 1px solid #cbdbe0;
+            border-radius: 1.2rem;
+            background: white;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        .input-group input:focus {
+            border-color: #5f9ea0;
+            box-shadow: 0 0 0 3px rgba(95, 158, 160, 0.2);
+        }
+
+        .photo-area {
+            background: #fefefe;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            text-align: center;
+            border: 1px dashed #bcd0d3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .photo-preview {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #e9f0f2;
+            border: 3px solid #cbe5e7;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+        }
+
+        .photo-placeholder {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: #e9f0f2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #88b3b7;
+            font-size: 2.5rem;
+            border: 2px dashed #aac9cd;
+        }
+
+        .btn-upload {
+            background: #eef3f4;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 500;
+            color: #2c6b70;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.85rem;
+        }
+
+        .btn-upload:hover {
+            background: #dee9eb;
+        }
+
+        .btn-salvar {
+            background: #5f9ea0;
+            border: none;
+            padding: 0.9rem;
+            border-radius: 2rem;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+            margin-top: 0.8rem;
+        }
+
+        .btn-salvar:hover {
+            background: #4b8587;
+            transform: scale(0.98);
+        }
+
+        .mensagem-cadastro {
+            margin-top: 1rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #2c6b70;
+            font-weight: 500;
+        }
+
+        /* TELA 3 - VIAGENS DISPONÍVEIS */
+        .destinos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .card-viagem {
+            background: white;
+            border-radius: 1.8rem;
+            overflow: hidden;
+            box-shadow: 0 12px 25px -10px rgba(0, 0, 0, 0.08);
+            transition: all 0.25s;
+            border: 1px solid #e2edef;
+        }
+
+        .card-viagem:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 22px 30px -12px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-img {
+            height: 170px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .card-content {
+            padding: 1.3rem 1.5rem 1.8rem;
+        }
+
+        .destino-nome {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #1f3f46;
+        }
+
+        .pontos-turisticos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0.8rem 0;
+        }
+
+        .ponto-badge {
+            background: #eef4f0;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #3f6b63;
+        }
+
+        .classes-precos {
+            display: flex;
+            justify-content: space-between;
+            margin: 1rem 0 0.5rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid #e0ecee;
+        }
+
+        .classe-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .classe-nome {
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .economica {
+            color: #2c7a5e;
+        }
+
+        .primeira {
+            color: #b86f2c;
+        }
+
+        .preco {
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        .btn-reservar {
+            background: transparent;
+            border: 1.5px solid #5f9ea0;
+            padding: 0.5rem;
+            border-radius: 2rem;
+            width: 100%;
+            margin-top: 1rem;
+            font-weight: 600;
+            color: #2c6b70;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-reservar:hover {
+            background: #5f9ea0;
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            color: #7f9ba0;
+        }
+
+        @media (max-width: 780px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .screen {
+                padding: 1.5rem;
+            }
+            .animated-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <!-- TELA 1: INÍCIO COM ANIMAÇÃO STAR FLIGHT -->
+    <section class="screen" id="telaInicio">
+        <div class="hero">
+            <div class="animated-title">✨ STAR FLIGHT ✨</div>
+            <div class="hero-sub">Sua jornada entre estrelas e horizontes inesquecíveis</div>
+            <div class="star-icon"><i class="fas fa-star-of-life"></i></div>
+            <p style="margin-top: 2rem; max-width: 500px; color: #4a6f76;">Explore os melhores destinos com conforto, segurança e uma experiência que vai além do céu.</p>
+        </div>
+    </section>
+
+    <!-- TELA 2: CADASTRO DO CLIENTE + UPLOAD DE FOTO -->
+    <section class="screen" id="telaCadastro">
+        <div class="screen-title">
+            <i class="fas fa-user-astronaut"></i>
+            <span>Cadastro do viajante</span>
+        </div>
+        <div class="form-grid">
+            <div class="form-fields">
+                <div class="input-group">
+                    <label><i class="far fa-user"></i> Nome completo</label>
+                    <input type="text" id="nomeCliente" placeholder="Ex: Ana Beatriz Souza" autocomplete="name">
+                </div>
+                <div class="input-group">
+                    <label><i class="far fa-envelope"></i> E-mail</label>
+                    <input type="email" id="emailCliente" placeholder="contato@exemplo.com">
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-phone-alt"></i> Telefone</label>
+                    <input type="tel" id="telefoneCliente" placeholder="(11) 99999-9999">
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-passport"></i> Data de nascimento</label>
+                    <input type="date" id="dataNasc">
+                </div>
+                <button class="btn-salvar" id="salvarCadastroBtn"><i class="fas fa-save"></i> Salvar dados</button>
+                <div id="msgCadastro" class="mensagem-cadastro"></div>
+            </div>
+            <div class="photo-area">
+                <label style="font-weight: 600;"><i class="fas fa-camera"></i> Sua foto de perfil</label>
+                <div id="fotoPreviewContainer">
+                    <div id="photoPlaceholder" class="photo-placeholder">
+                        <i class="fas fa-user-circle fa-4x"></i>
+                    </div>
+                    <img id="fotoPreview" class="photo-preview" style="display: none;" alt="Preview">
+                </div>
+                <input type="file" id="uploadFoto" accept="image/jpeg, image/png, image/jpg" style="display: none;">
+                <button class="btn-upload" id="btnEscolherFoto"><i class="fas fa-upload"></i> Escolher foto</button>
+                <small style="color: #6c8f93;">Formatos: JPG, PNG. Máx 2MB</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- TELA 3: VIAGENS DISPONÍVEIS + PONTOS TURÍSTICOS + CLASSES ECONÔMICA E PRIMEIRA CLASSE -->
+    <section class="screen" id="telaViagens">
+        <div class="screen-title">
+            <i class="fas fa-globe-americas"></i>
+            <span>Destinos estelares ✈️</span>
+        </div>
+        <div class="destinos-grid" id="destinosContainer">
+            <!-- os cards serão injetados via JS, mas já deixamos estruturado -->
+        </div>
+        <div style="text-align: center; margin-top: 1.5rem;">
+            <small><i class="fas fa-ticket-alt"></i> Clique em "Reservar" e o destino será associado ao seu cadastro (simulação)</small>
+        </div>
+    </section>
+    <footer>
+        <i class="fas fa-copyright"></i> Star Flight — sua próxima aventura começa aqui.
+    </footer>
+</div>
+
+<script>
+    // ---------- BASE DE DADOS DE VIAGENS (COM PONTOS TURÍSTICOS E CLASSES) ----------
+    const viagens = [
+        {
+            id: 1,
+            nome: "Cancún · Caribe Mexicano",
+            imagem: "https://images.unsplash.com/photo-1587842168066-d0b7c547dea0?w=500&auto=format",
+            pontosTuristicos: ["Playa Delfines", "Zona Arqueológica El Rey", "Isla Mujeres", "Parque Xcaret"],
+            precoEconomica: 2299,
+            precoPrimeira: 5899,
+            moeda: "R$"
+        },
+        {
+            id: 2,
+            nome: "Lisboa · Portugal",
+            imagem: "https://images.unsplash.com/photo-1585202900225-6d3ac20a2d9b?w=500&auto=format",
+            pontosTuristicos: ["Torre de Belém", "Mosteiro dos Jerónimos", "Castelo de São Jorge", "Elevador de Santa Justa"],
+            precoEconomica: 1890,
+            precoPrimeira: 4990,
+            moeda: "R$"
+        },
+        {
+            id: 3,
+            nome: "Tokyo · Japão",
+            imagem: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=500&auto=format",
+            pontosTuristicos: ["Senso-ji", "Shibuya Crossing", "Torre de Tóquio", "Palácio Imperial"],
+            precoEconomica: 4290,
+            precoPrimeira: 11290,
+            moeda: "R$"
+        },
+        {
+            id: 4,
+            nome: "Roma · Itália",
+            imagem: "https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=500&auto=format",
+            pontosTuristicos: ["Coliseu", "Fontana di Trevi", "Panteão", "Vaticano"],
+            precoEconomica: 2790,
+            precoPrimeira: 6990,
+            moeda: "R$"
+        }
+    ];
+
+    // ----- FUNÇÃO PARA RENDERIZAR OS CARDS DE VIAGEM (TELA 3) -----
+    function renderizarViagens() {
+        const container = document.getElementById('destinosContainer');
+        if (!container) return;
+
+        container.innerHTML = '';
+        viagens.forEach(viagem => {
+            const card = document.createElement('div');
+            card.className = 'card-viagem';
+
+            // Imagem com fallback simples
+            const imgStyle = `background-image: url('${viagem.imagem}'); background-size: cover;`;
+
+            // Montar badges de pontos turísticos
+            const pontosHtml = viagem.pontosTuristicos.map(ponto => `<span class="ponto-badge"><i class="fas fa-map-marker-alt"></i> ${ponto}</span>`).join('');
+
+            card.innerHTML = `
+                <div class="card-img" style="${imgStyle}"></div>
+                <div class="card-content">
+                    <div class="destino-nome">${viagem.nome}</div>
+                    <div class="pontos-turisticos">
+                        ${pontosHtml}
+                    </div>
+                    <div class="classes-precos">
+                        <div class="classe-item">
+                            <div class="classe-nome economica"><i class="fas fa-coffee"></i> Econômica</div>
+                            <div class="preco">${viagem.moeda} ${viagem.precoEconomica.toLocaleString('pt-BR')}</div>
+                        </div>
+                        <div class="classe-item">
+                            <div class="classe-nome primeira"><i class="fas fa-crown"></i> Primeira Classe</div>
+                            <div class="preco">${viagem.moeda} ${viagem.precoPrimeira.toLocaleString('pt-BR')}</div>
+                        </div>
+                    </div>
+                    <button class="btn-reservar" data-id="${viagem.id}" data-nome="${viagem.nome}"><i class="fas fa-check-circle"></i> Reservar agora</button>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+
+        // Adicionar eventos para todos os botões de reserva
+        document.querySelectorAll('.btn-reservar').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const destinoNome = btn.getAttribute('data-nome');
+                // Verifica se o cliente já fez cadastro básico
+                const nomeCliente = localStorage.getItem('starflight_nome') || sessionStorage.getItem('starflight_nome');
+                if (!nomeCliente) {
+                    alert("✨ Por favor, complete seu cadastro na segunda tela (nome e foto opcional) antes de reservar!");
+                    document.getElementById('telaCadastro').scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    alert(`🚀 Reserva simulada para ${destinoNome}!\n\nCliente: ${nomeCliente}\nEm breve nossa equipe entrará em contato. 🌟`);
+                }
+            });
+        });
+    }
+
+    // ----- GERENCIAMENTO DE CADASTRO E FOTO (TELA 2) -----
+    const uploadInput = document.getElementById('uploadFoto');
+    const btnEscolher = document.getElementById('btnEscolherFoto');
+    const fotoPreview = document.getElementById('fotoPreview');
+    const photoPlaceholderDiv = document.getElementById('photoPlaceholder');
+    const salvarBtn = document.getElementById('salvarCadastroBtn');
+    const msgDiv = document.getElementById('msgCadastro');
+
+    // Campos
+    const nomeInput = document.getElementById('nomeCliente');
+    const emailInput = document.getElementById('emailCliente');
+    const telefoneInput = document.getElementById('telefoneCliente');
+    const dataNascInput = document.getElementById('dataNasc');
+
+    // Carregar dados salvos anteriormente no localStorage (persistência)
+    function carregarDadosCadastro() {
+        const savedNome = localStorage.getItem('starflight_nome');
+        const savedEmail = localStorage.getItem('starflight_email');
+        const savedTel = localStorage.getItem('starflight_tel');
+        const savedData = localStorage.getItem('starflight_nasc');
+        const savedFoto = localStorage.getItem('starflight_foto'); // base64
+
+        if (savedNome) nomeInput.value = savedNome;
+        if (savedEmail) emailInput.value = savedEmail;
+        if (savedTel) telefoneInput.value = savedTel;
+        if (savedData) dataNascInput.value = savedData;
+
+        if (savedFoto && savedFoto !== '') {
+            mostrarFotoSalva(savedFoto);
+        } else {
+            // reset preview padrão
+            fotoPreview.style.display = 'none';
+            if(photoPlaceholderDiv) photoPlaceholderDiv.style.display = 'flex';
+        }
+    }
+
+    function mostrarFotoSalva(base64Image) {
+        if (fotoPreview && photoPlaceholderDiv) {
+            fotoPreview.src = base64Image;
+            fotoPreview.style.display = 'block';
+            photoPlaceholderDiv.style.display = 'none';
+        }
+    }
+
+    // Tratamento do upload de foto
+    btnEscolher.addEventListener('click', () => {
+        uploadInput.click();
+    });
+
+    uploadInput.addEventListener('change', (event) => {
+        const file = event.target.files[0];
+        if (file) {
+            // valida tamanho (2MB)
+            if (file.size > 2 * 1024 * 1024) {
+                alert("A foto deve ter no máximo 2MB.");
+                uploadInput.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imgBase64 = e.target.result;
+                fotoPreview.src = imgBase64;
+                fotoPreview.style.display = 'block';
+                if(photoPlaceholderDiv) photoPlaceholderDiv.style.display = 'none';
+                // Salvar temporariamente no estado? Vamos salvar ao clicar em salvar cadastro.
+                // Armazenar em uma variável global temporária
+                window.tempFotoBase64 = imgBase64;
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // Salvar dados do cliente (incluindo foto se houver)
+    salvarBtn.addEventListener('click', () => {
+        const nome = nomeInput.value.trim();
+        const email = emailInput.value.trim();
+        const telefone = telefoneInput.value.trim();
+        const dataNasc = dataNascInput.value;
+
+        if (!nome) {
+            msgDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Por favor, informe o nome completo.';
+            msgDiv.style.color = '#b97f44';
+            return;
+        }
+        if (!email) {
+            msgDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> O e-mail é obrigatório.';
+            msgDiv.style.color = '#b97f44';
+            return;
+        }
+        // Validação simples de email
+        if (!email.includes('@') || !email.includes('.')) {
+            msgDiv.innerHTML = '<i class="fas fa-envelope-open-text"></i> E-mail inválido.';
+            msgDiv.style.color = '#b97f44';
+            return;
+        }
+
+        // salvar no localStorage
+        localStorage.setItem('starflight_nome', nome);
+        localStorage.setItem('starflight_email', email);
+        if(telefone) localStorage.setItem('starflight_tel', telefone);
+        if(dataNasc) localStorage.setItem('starflight_nasc', dataNasc);
+
+        // Salvar foto se existir nova (tempFotoBase64) ou manter a antiga se não alterou
+        let fotoParaSalvar = null;
+        if (window.tempFotoBase64) {
+            fotoParaSalvar = window.tempFotoBase64;
+            localStorage.setItem('starflight_foto', fotoParaSalvar);
+            delete window.tempFotoBase64; // limpa temporário
+        } else {
+            // Se não houve upload novo mas já existia foto no preview (via carregamento anterior) manter.
+            // Verificar se fotoPreview tem src e não é placeholder
+            if (fotoPreview.style.display === 'block' && fotoPreview.src && !fotoPreview.src.includes('null') && fotoPreview.src !== '') {
+                // manter a foto que já está no localStorage, mas caso não exista no localStorage mas esteja no preview? Vamos garantir
+                const existingFoto = localStorage.getItem('starflight_foto');
+                if (!existingFoto && fotoPreview.src) {
+                    localStorage.setItem('starflight_foto', fotoPreview.src);
+                }
+            }
+        }
+
+        msgDiv.innerHTML = '<i class="fas fa-check-circle"></i> Cadastro atualizado com sucesso! ✨';
+        msgDiv.style.color = '#2c7a5e';
+        setTimeout(() => {
+            msgDiv.innerHTML = '';
+        }, 3000);
+    });
+
+    // carregar foto existente ao iniciar
+    function carregarFotoSalvaInicial() {
+        const savedFoto = localStorage.getItem('starflight_foto');
+        if (savedFoto && savedFoto !== '') {
+            mostrarFotoSalva(savedFoto);
+        } else {
+            fotoPreview.style.display = 'none';
+            if(photoPlaceholderDiv) photoPlaceholderDiv.style.display = 'flex';
+        }
+    }
+
+    // Inicialização da página
+    function init() {
+        renderizarViagens();
+        carregarDadosCadastro();
+        carregarFotoSalvaInicial();
+
+        // Se o usuário quiser limpar foto? não obrigatório, mas se ele fizer novo upload sem salvar, a foto só será salva ao clicar em salvar.
+        // Adicionar também evento para quando clicar em uma reserva, caso não tenha cadastro, exibir alerta suave.
+        // Garantir que o preview funcione se o usuário carregar uma imagem e clicar em salvar
+    }
+
+    init();
+</script>
+</body>
+</html>
